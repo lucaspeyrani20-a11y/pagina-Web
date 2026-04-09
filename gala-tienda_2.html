@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gala — Bijouterie & Plata 925</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --gold: #B8922A;
+    --gold-light: #D4AE5A;
+    --gold-pale: #F0E0B0;
+    --charcoal: #1C1C1A;
+    --muted: #7A7268;
+    --border: #E8E0D0;
+    --silver: #C0BDB8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .announcement {
+    background: var(--charcoal);
+    color: var(--gold-pale);
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 247, 242, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--charcoal);
+    letter-spacing: 0.18em;
+    text-decoration: none;
+  }
+  .logo span { color: var(--gold); }
+
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+  nav a:hover { color: var(--charcoal); }
+  nav a:hover::after { transform: scaleX(1); }
+
+  .nav-dropdown { position: relative; }
+  .nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    min-width: 200px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-dropdown:hover .nav-dropdown-menu { display: flex; }
+  .nav-dropdown-menu a {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .nav-dropdown-menu a:hover { color: var(--gold); }
+
+  .header-actions { display: flex; gap: 1.2rem; align-items: center; }
+  .header-actions button {
+    background: none; border: none; cursor: pointer;
+    color: var(--charcoal); font-size: 18px;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .header-actions button:hover { color: var(--gold); }
+  .cart-count {
+    position: absolute;
+    top: -6px; right: -6px;
+    background: var(--gold);
+    color: white;
+    font-size: 9px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 88vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--charcoal);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,146,42,0.18) 0%, transparent 70%);
+    top: -100px; right: -100px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 5vw, 80px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--warm-white);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    color: var(--silver);
+    line-height: 1.8;
+    max-width: 360px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: white;
+    padding: 14px 32px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--warm-white);
+    padding: 13px 32px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: border-color 0.25s, color 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold-light);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--silver);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .hero-right {
+    position: relative;
+    background: #E8E0D5;
+    overflow: hidden;
+  }
+
+  .hero-image-mosaic {
+    width: 100%; height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px;
+  }
+
+  .mosaic-item {
+    overflow: hidden;
+    position: relative;
+  }
+  .mosaic-item:first-child { grid-row: 1 / 3; }
+
+  .mosaic-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .mosaic-item:hover img { transform: scale(1.04); }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .trust-bar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .trust-icon { color: var(--gold); font-size: 16px; }
+
+  /* ── SECTION ── */
+  .section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  .section-link {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .section-link:hover { color: var(--gold); }
+
+  /* ── CATEGORIES ── */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+
+  .category-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 3/4;
+    background: var(--charcoal);
+  }
+
+  .category-card-bg {
+    width: 100%; height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .category-card:hover .category-card-bg { transform: scale(1.05); }
+
+  .cat-bg-1 { background: #1A1917; }
+  .cat-bg-2 { background: #252220; }
+  .cat-bg-3 { background: #1A1820; }
+
+  .category-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    position: absolute; top: 0; left: 0;
+  }
+  .category-card:hover img { transform: scale(1.06); }
+
+  .category-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem 1.5rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+  }
+
+  .category-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .category-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: white;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .category-count {
+    font-size: 11px;
+    color: var(--silver);
+    display: block;
+  }
+
+  /* ── PRODUCTS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .product-image-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #EFEBE4;
+    aspect-ratio: 1;
+    margin-bottom: 1rem;
+  }
+
+  .product-image-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .product-card:hover .product-image-wrap img { transform: scale(1.04); }
+
+  .product-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--charcoal);
+    color: var(--gold-pale);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+  }
+
+  .product-actions {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1rem;
+    display: flex;
+    gap: 8px;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .product-card:hover .product-actions { transform: translateY(0); }
+
+  .product-action-btn {
+    flex: 1;
+    background: var(--charcoal);
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .product-action-btn:hover { background: var(--gold); }
+  .product-action-btn.icon-only {
+    flex: none;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .product-brand {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 6px;
+    transition: color 0.2s;
+  }
+  .product-card:hover .product-name { color: var(--gold); }
+
+  .product-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+  .product-price-old {
+    font-size: 14px;
+    color: var(--silver);
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .stars { color: var(--gold); font-size: 11px; }
+  .rating-count { font-size: 11px; color: var(--muted); }
+
+  /* ── PROMO BANNER ── */
+  .promo-banner {
+    background: var(--charcoal);
+    padding: 5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .promo-banner::before {
+    content: 'GALA';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    letter-spacing: 0.4em;
+    pointer-events: none;
+  }
+
+  .promo-content { position: relative; max-width: 600px; margin: 0 auto; }
+  .promo-eyebrow {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .promo-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300;
+    color: white; line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .promo-title em { font-style: italic; color: var(--gold-light); }
+  .promo-sub { font-size: 14px; color: var(--silver); margin-bottom: 2.5rem; }
+
+  .promo-form { display: flex; gap: 0; max-width: 420px; margin: 0 auto; }
+  .promo-input {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-right: none;
+    color: white;
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+  }
+  .promo-input::placeholder { color: rgba(255,255,255,0.4); }
+  .promo-input:focus { border-color: var(--gold); }
+  .promo-submit {
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .promo-submit:hover { background: var(--gold-light); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .testimonial-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .testimonial-stars { color: var(--gold); font-size: 13px; margin-bottom: 1rem; }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .testimonial-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .testimonial-name { font-size: 13px; font-weight: 500; }
+  .testimonial-location { font-size: 11px; color: var(--muted); }
+
+  /* ── INSTAGRAM ── */
+  .instagram-strip {
+    border-top: 1px solid var(--border);
+    padding: 3rem 0;
+    text-align: center;
+  }
+  .instagram-strip h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300;
+    margin-bottom: 0.5rem;
+  }
+  .instagram-handle {
+    font-size: 12px; letter-spacing: 0.1em; color: var(--gold);
+    text-decoration: none; display: inline-block; margin-bottom: 2rem;
+  }
+  .instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .instagram-item {
+    aspect-ratio: 1;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .instagram-item:hover::after {
+    content: '♡';
+    position: absolute;
+    inset: 0;
+    background: rgba(184,146,42,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+  }
+  .instagram-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .instagram-item:hover img { transform: scale(1.08); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    color: var(--silver);
+    padding: 4rem 2rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 2rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300;
+    color: white; letter-spacing: 0.18em;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-about { font-size: 13px; line-height: 1.7; max-width: 280px; margin-bottom: 1.5rem; }
+  .footer-socials { display: flex; gap: 12px; }
+  .footer-social {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--silver); font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none;
+  }
+  .footer-social:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col-title {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: white; margin-bottom: 1.5rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 13px; color: var(--silver); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: rgba(255,255,255,0.3);
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-payments { display: flex; gap: 8px; }
+  .payment-badge {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    padding: 4px 10px; font-size: 10px; letter-spacing: 0.08em; color: var(--silver);
+  }
+
+  /* ── WHATSAPP BUTTON ── */
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: #25D366;
+    color: white;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    cursor: pointer;
+    z-index: 200;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse-wa 3s ease-in-out infinite;
+  }
+  .whatsapp-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+  }
+  @keyframes pulse-wa {
+    0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.65); }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s ease both 0.1s; }
+  .hero-title   { animation: fadeUp 0.7s ease both 0.2s; }
+  .hero-subtitle{ animation: fadeUp 0.7s ease both 0.3s; }
+  .hero-ctas    { animation: fadeUp 0.7s ease both 0.4s; }
+  .hero-stats   { animation: fadeUp 0.7s ease both 0.55s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .categories-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .hero-left { padding: 4rem 2rem; }
+    .categories-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .instagram-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">
+  ✦ &nbsp; Envío gratis en compras mayores a $25.000 &nbsp; ✦ &nbsp; Plata 925 con certificado &nbsp; ✦ &nbsp; Cambios sin costo en 30 días &nbsp; ✦
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">GAL<span>A</span></a>
+    <nav>
+      <a href="#">Inicio</a>
+      <div class="nav-dropdown">
+        <a href="#">Acero ▾</a>
+        <div class="nav-dropdown-menu">
+          <a href="#">Pulseras</a>
+          <a href="#">Cadenas</a>
+          <a href="#">Dijes</a>
+          <a href="#">Anillos</a>
+          <a href="#">Conjuntos</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#">Plata 925 ▾</a>
+        <div class="nav-dropdown-menu">
+          <a href="#">Pulseras</a>
+          <a href="#">Anillos</a>
+          <a href="#">Dijes</a>
+          <a href="#">Cadenas</a>
+          <a href="#">Aros</a>
+        </div>
+      </div>
+      <a href="#">Plata & Oro</a>
+      <a href="#">Contacto</a>
+    </nav>
+    <div class="header-actions">
+      <button title="Buscar">🔍</button>
+      <button title="Mi cuenta">👤</button>
+      <button title="Carrito" style="position:relative">
+        🛍
+        <span class="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Colección 2025</div>
+    <h1 class="hero-title">
+      Joyería que<br>
+      <em>te define</em>
+    </h1>
+    <p class="hero-subtitle">Piezas únicas en acero y plata 925 para mujeres que eligen su propia elegancia. Diseños exclusivos, materiales premium.</p>
+    <div class="hero-ctas">
+      <a href="#productos" class="btn-primary">Ver colección</a>
+      <a href="#categorias" class="btn-outline">Explorar</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">+500</span>
+        <span class="hero-stat-label">Clientas felices</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">925</span>
+        <span class="hero-stat-label">Plata certificada</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">30d</span>
+        <span class="hero-stat-label">Cambios gratis</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-mosaic">
+      <div class="mosaic-item">
+        <img src="https://images.pexels.com/photos/16684965/pexels-photo-16684965.jpeg?auto=compress&cs=tinysrgb&w=600&h=900&fit=crop" alt="Mano con pulsera y anillos de plata" loading="eager">
+      </div>
+      <div class="mosaic-item">
+        <img src="https://images.pexels.com/photos/266621/pexels-photo-266621.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Pulsera de plata con gemas" loading="eager">
+      </div>
+      <div class="mosaic-item">
+        <img src="https://images.pexels.com/photos/1395306/pexels-photo-1395306.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Anillo con piedra y perla" loading="eager">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><span class="trust-icon">✦</span> Plata 925 con certificado</div>
+    <div class="trust-item"><span class="trust-icon">🚚</span> Envío gratis desde $25.000</div>
+    <div class="trust-item"><span class="trust-icon">🔄</span> Cambios sin costo en 30 días</div>
+    <div class="trust-item"><span class="trust-icon">🔒</span> Pago 100% seguro</div>
+    <div class="trust-item"><span class="trust-icon">💬</span> Atención por WhatsApp</div>
+  </div>
+</div>
+
+<!-- CATEGORÍAS -->
+<section class="section" id="categorias">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Explorá</div>
+      <h2 class="section-title">Nuestra colección</h2>
+    </div>
+    <a href="#" class="section-link">Ver todo →</a>
+  </div>
+  <div class="categories-grid">
+    <div class="category-card">
+      <img src="https://images.pexels.com/photos/16304539/pexels-photo-16304539.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop" alt="Pulsera de acero en mano">
+      <div class="category-overlay">
+        <span class="category-label">Premium</span>
+        <span class="category-name">Acero</span>
+        <span class="category-count">Pulseras · Cadenas · Dijes · Anillos</span>
+      </div>
+    </div>
+    <div class="category-card">
+      <img src="https://images.pexels.com/photos/9431873/pexels-photo-9431873.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop" alt="Anillos de plata 925">
+      <div class="category-overlay">
+        <span class="category-label">Certificada</span>
+        <span class="category-name">Plata 925</span>
+        <span class="category-count">Aros · Anillos · Pulseras · Cadenas</span>
+      </div>
+    </div>
+    <div class="category-card">
+      <img src="https://images.pexels.com/photos/12462141/pexels-photo-12462141.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop" alt="Anillos plata y oro sobre lino">
+      <div class="category-overlay">
+        <span class="category-label">Exclusiva</span>
+        <span class="category-name">Plata & Oro</span>
+        <span class="category-count">Combinaciones únicas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS DESTACADOS -->
+<section class="section" id="productos" style="padding-top:0">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Lo más querido</div>
+      <h2 class="section-title">Piezas destacadas</h2>
+    </div>
+    <a href="#" class="section-link">Ver todos →</a>
+  </div>
+  <div class="products-grid">
+
+    <!-- Producto 1 -->
+    <div class="product-card">
+      <div class="product-image-wrap">
+        <img src="https://images.pexels.com/photos/266621/pexels-photo-266621.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop" alt="Pulsera Caucho y Acero">
+        <div class="product-badge">Nuevo</div>
+        <div class="product-actions">
+          <button class="product-action-btn" onclick="addToCart(this)">Agregar al carrito</button>
+          <button class="product-action-btn icon-only">♡</button>
+        </div>
+      </div>
+      <div class="product-brand">Acero</div>
+      <div class="product-name">Pulsera Caucho & Acero</div>
+      <div class="product-desc">Combinación moderna con cierre magnético. Ideal para el día a día.</div>
+      <div>
+        <span class="product-price">$12.500</span>
+      </div>
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-count">(24 reseñas)</span>
+      </div>
+    </div>
+
+    <!-- Producto 2 -->
+    <div class="product-card">
+      <div class="product-image-wrap">
+        <img src="https://images.pexels.com/photos/1395306/pexels-photo-1395306.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop" alt="Dije Piedras Premium Plata 925">
+        <div class="product-badge">⭐ Top ventas</div>
+        <div class="product-actions">
+          <button class="product-action-btn" onclick="addToCart(this)">Agregar al carrito</button>
+          <button class="product-action-btn icon-only">♡</button>
+        </div>
+      </div>
+      <div class="product-brand">Plata 925</div>
+      <div class="product-name">Dije Piedras Premium</div>
+      <div class="product-desc">Plata 925 con piedras naturales engarzadas. Perfecto para regalar.</div>
+      <div>
+        <span class="product-price">$18.900</span>
+        <span class="product-price-old">$22.000</span>
+      </div>
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-count">(41 reseñas)</span>
+      </div>
+    </div>
+
+    <!-- Producto 3 -->
+    <div class="product-card">
+      <div class="product-image-wrap">
+        <img src="https://images.pexels.com/photos/2685089/pexels-photo-2685089.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop" alt="Anillo Estrella Bicolor Plata y Oro">
+        <div class="product-actions">
+          <button class="product-action-btn" onclick="addToCart(this)">Agregar al carrito</button>
+          <button class="product-action-btn icon-only">♡</button>
+        </div>
+      </div>
+      <div class="product-brand">Plata & Oro</div>
+      <div class="product-name">Anillo Estrella Bicolor</div>
+      <div class="product-desc">Plata 925 con baño de oro 18k. Diseño exclusivo de colección.</div>
+      <div>
+        <span class="product-price">$24.500</span>
+      </div>
+      <div class="product-rating">
+        <span class="stars">★★★★☆</span>
+        <span class="rating-count">(17 reseñas)</span>
+      </div>
+    </div>
+
+    <!-- Producto 4 -->
+    <div class="product-card">
+      <div class="product-image-wrap">
+        <img src="https://images.pexels.com/photos/16242338/pexels-photo-16242338.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop" alt="Aros Argolla Minimalista Plata 925">
+        <div class="product-badge">Nuevo</div>
+        <div class="product-actions">
+          <button class="product-action-btn" onclick="addToCart(this)">Agregar al carrito</button>
+          <button class="product-action-btn icon-only">♡</button>
+        </div>
+      </div>
+      <div class="product-brand">Plata 925</div>
+      <div class="product-name">Aros Argolla Minimalista</div>
+      <div class="product-desc">Diseño fino y liviano. Cierre de presión, cómodos para usar todo el día.</div>
+      <div>
+        <span class="product-price">$15.200</span>
+      </div>
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-count">(33 reseñas)</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROMO NEWSLETTER -->
+<div class="promo-banner">
+  <div class="promo-content">
+    <div class="promo-eyebrow">✦ Comunidad Gala</div>
+    <h2 class="promo-title">Suscribite y obtené<br><em>10% de descuento</em></h2>
+    <p class="promo-sub">Enterate primero de las novedades, ofertas exclusivas y lanzamientos de colección.</p>
+    <div class="promo-form">
+      <input class="promo-input" type="email" placeholder="tu@email.com">
+      <button class="promo-submit">Quiero mi descuento</button>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIOS -->
+<section class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Ellas eligen Gala</div>
+      <h2 class="section-title">Lo que dicen<br>nuestras clientas</h2>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"La pulsera de acero es divina. La uso todos los días, no se opaca ni mancha. La recomendé a todas mis amigas."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">VM</div>
+        <div>
+          <div class="testimonial-name">Valeria M.</div>
+          <div class="testimonial-location">Buenos Aires</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Compré el dije de plata 925 para mi cumpleaños y fue lo mejor. Llegó super bien empaquetado, parecía regalo de joyería."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">LC</div>
+        <div>
+          <div class="testimonial-name">Luciana C.</div>
+          <div class="testimonial-location">Rosario, Santa Fe</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Me encantó la atención. Consulté por WhatsApp y me respondieron al toque. Los anillos son exactamente como en las fotos."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">SR</div>
+        <div>
+          <div class="testimonial-name">Sofía R.</div>
+          <div class="testimonial-location">Córdoba</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<div class="instagram-strip">
+  <h3>Seguinos en Instagram</h3>
+  <a href="#" class="instagram-handle">@gala.bijouterie</a>
+  <div class="instagram-grid">
+    <div class="instagram-item">
+      <img src="https://images.pexels.com/photos/16684965/pexels-photo-16684965.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Mano con joyería de plata" loading="lazy">
+    </div>
+    <div class="instagram-item">
+      <img src="https://images.pexels.com/photos/837254/pexels-photo-837254.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Anillo de compromiso plata" loading="lazy">
+    </div>
+    <div class="instagram-item">
+      <img src="https://images.pexels.com/photos/9431873/pexels-photo-9431873.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Anillos de plata modernos" loading="lazy">
+    </div>
+    <div class="instagram-item">
+      <img src="https://images.pexels.com/photos/16274920/pexels-photo-16274920.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Pulsera y anillo sobre madera" loading="lazy">
+    </div>
+    <div class="instagram-item">
+      <img src="https://images.pexels.com/photos/12462141/pexels-photo-12462141.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Anillos sobre lino blanco" loading="lazy">
+    </div>
+    <div class="instagram-item">
+      <img src="https://images.pexels.com/photos/4354569/pexels-photo-4354569.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Artesana haciendo un anillo" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo">GAL<span>A</span></span>
+        <p class="footer-about">Bijouterie y joyería en plata 925 y acero inoxidable. Piezas diseñadas para mujeres que expresan su personalidad a través de los accesorios.</p>
+        <div class="footer-socials">
+          <a class="footer-social" href="#" title="Instagram">IG</a>
+          <a class="footer-social" href="#" title="Facebook">FB</a>
+          <a class="footer-social" href="#" title="WhatsApp">WA</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Colecciones</div>
+        <ul class="footer-links">
+          <li><a href="#">Acero inoxidable</a></li>
+          <li><a href="#">Plata 925</a></li>
+          <li><a href="#">Plata & Oro</a></li>
+          <li><a href="#">Novedades</a></li>
+          <li><a href="#">Más vendidos</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Información</div>
+        <ul class="footer-links">
+          <li><a href="#">Política de envíos</a></li>
+          <li><a href="#">Cambios y devoluciones</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Cómo cuidar tu joya</a></li>
+          <li><a href="#">Sobre Gala</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="#">WhatsApp →</a></li>
+          <li><a href="#">Instagram →</a></li>
+          <li><a href="#">Email</a></li>
+          <li><a href="#">Defensa del consumidor</a></li>
+          <li><a href="#">Botón de arrepentimiento</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Gala Bijouterie · CUIT 27-05266452-2 · Todos los derechos reservados</span>
+      <div class="footer-payments">
+        <span class="payment-badge">Mercado Pago</span>
+        <span class="payment-badge">Tarjetas</span>
+        <span class="payment-badge">Transferencia</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="whatsapp-btn" href="https://wa.me/5491100000000?text=Hola!%20Me%20interesa%20saber%20más%20sobre%20sus%20productos" target="_blank" title="Consultar por WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  let cartCount = 0;
+  function addToCart(btn) {
+    cartCount++;
+    document.querySelector('.cart-count').textContent = cartCount;
+    btn.textContent = '✓ Agregado';
+    btn.style.background = '#2A7A2A';
+    setTimeout(() => {
+      btn.textContent = 'Agregar al carrito';
+      btn.style.background = '';
+    }, 2000);
+  }
+
+  // Wishlist toggle
+  document.querySelectorAll('.icon-only').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+      btn.style.color = btn.textContent === '♥' ? '#B8922A' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
